@@ -6,7 +6,7 @@ import '../theme/app_theme.dart';
 const kContactoLegal = 'juancho260406@gmail.com';
 
 /// Fecha de la última actualización de los textos legales.
-const kLegalActualizado = '3 de noviembre de 2026';
+const kLegalActualizado = '26 de noviembre de 2026';
 
 typedef _Sec = (String, List<String>);
 
@@ -53,7 +53,7 @@ const List<_Sec> _terminos = [
 
 const List<_Sec> _privacidad = [
   ('1. Quién es el responsable', [
-    'Los responsables del tratamiento de tus datos son Juan Diego Pinzón Fontecha y Carlos Felipe Avilan Payares, estudiantes de Ingeniería de Software de la Universidad Manuela Beltrán, autores del proyecto DocBlockSign. Contacto: $kContactoLegal.',
+    'Los responsables del tratamiento de tus datos son Juan Diego Pinzón Fontecha y Carlos Felipe Avilán Payares, estudiantes de Ingeniería de Software de la Universidad Manuela Beltrán, autores del proyecto DocBlockSign. Contacto: $kContactoLegal.',
     'Esta política sigue la Ley 1581 de 2012 de protección de datos personales (habeas data) y sus decretos reglamentarios.',
   ]),
   ('2. Qué datos recogemos', [
@@ -71,6 +71,7 @@ const List<_Sec> _privacidad = [
   ('5. Con quién compartimos datos', [
     'Con las personas que tú elijas: quien recibe un documento para firmar ve el documento y tu nombre y correo.',
     'Con proveedores que hacen posible el servicio: alojamiento y base de datos, envío de correos y verificación anti-robots de Google (reCAPTCHA y Gmail). Ellos pueden tratar datos fuera de Colombia.',
+    'Uso de la API de Gmail: DocBlockSign usa la API de Gmail únicamente con el permiso de envío (gmail.send) para enviar los correos del sistema (verificación de cuenta, recuperación de contraseña, comprobantes de firma y envíos de documentos). No lee, no lista ni modifica ningún buzón de correo, y los datos obtenidos mediante Google no se usan para publicidad ni se transfieren a terceros.',
     'En la blockchain pública se registran solo huellas criptográficas y datos de la firma; esos registros son permanentes y visibles para cualquiera.',
     'Podemos entregar datos si una autoridad competente lo exige conforme a la ley.',
   ]),
