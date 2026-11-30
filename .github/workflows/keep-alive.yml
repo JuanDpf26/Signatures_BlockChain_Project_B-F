@@ -1,11 +1,10 @@
 name: Mantener activo el backend
 
 # El plan gratuito de Render apaga el servidor tras ~15 min sin peticiones y la
-# primera petición tarda ~50 s en despertarlo. Esta tarea lo consulta cada
-# 10 minutos para que la app abra rápido.
+# primera petición tarda ~50 s en despertarlo. Esta tarea lo consultaba cada
+# 10 minutos, pero mantenerlo despierto 24/7 agota las 750 h gratis al mes del
+# espacio de trabajo de Render (compartidas con FUNDESMUC). Queda solo manual.
 on:
-  schedule:
-    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 jobs:
