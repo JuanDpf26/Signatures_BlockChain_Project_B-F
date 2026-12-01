@@ -1,14 +1,20 @@
 name: Mantener activo el backend
 
 # El plan gratuito de Render apaga el servidor tras ~15 min sin peticiones y la
-# primera petición tarda ~50 s en despertarlo. Esta tarea lo consultaba cada
-# 10 minutos, pero mantenerlo despierto 24/7 agota las 750 h gratis al mes del
-# espacio de trabajo de Render (compartidas con FUNDESMUC). Queda solo manual.
+# primera petición tarda ~50 s en despertarlo. Las 750 h gratis al mes son del
+# espacio de trabajo completo (compartidas con la API de FUNDESMUC, que usa ~434 h),
+# así que aquí solo se mantiene despierto de lunes a viernes, 8:00 a 17:59 hora
+# Bogotá (13:00-22:59 UTC) = ~220 h al mes. Fuera de ese horario se duerme solo.
+# Interruptor: en GitHub → Settings → Secrets and variables → Actions → Variables,
+# crea PING_ACTIVO = false para pausarlo al instante (borra la variable para reanudar).
 on:
+  schedule:
+    - cron: '*/10 13-22 * * 1-5'
   workflow_dispatch:
 
 jobs:
   ping:
+    if: ${{ vars.PING_ACTIVO != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
